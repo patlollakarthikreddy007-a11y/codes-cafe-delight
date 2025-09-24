@@ -13,6 +13,10 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        heading: ['Playfair Display', 'serif'],
+        body: ['Open Sans', 'sans-serif'],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -57,6 +61,11 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        'coffee-brown': "hsl(var(--coffee-brown))",
+        'warm-gold': "hsl(var(--warm-gold))",
+        'cream': "hsl(var(--cream))",
+        'espresso': "hsl(var(--espresso))",
+        'latte': "hsl(var(--latte))",
       },
       borderRadius: {
         lg: "var(--radius)",
