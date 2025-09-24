@@ -32,8 +32,10 @@ const Contact = () => {
                     </label>
                     <Input 
                       id="name"
+                      name="name"
                       placeholder="Your name"
                       className="w-full"
+                      required
                     />
                   </div>
                   <div>
@@ -42,8 +44,10 @@ const Contact = () => {
                     </label>
                     <Input 
                       id="phone"
+                      name="phone"
                       placeholder="+91 98765 43210"
                       className="w-full"
+                      required
                     />
                   </div>
                 </div>
@@ -53,9 +57,11 @@ const Contact = () => {
                   </label>
                   <Input 
                     id="email"
+                    name="email"
                     type="email"
                     placeholder="your.email@example.com"
                     className="w-full"
+                    required
                   />
                 </div>
                 <div>
@@ -64,12 +70,31 @@ const Contact = () => {
                   </label>
                   <Textarea 
                     id="message"
+                    name="message"
                     placeholder="Any dietary restrictions, special occasions, or preferences..."
                     rows={4}
                     className="w-full"
                   />
                 </div>
-                <Button className="btn-primary w-full text-lg py-3">
+                <Button 
+                  className="btn-primary w-full text-lg py-3"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    // Get form data
+                    const form = (e.target as HTMLElement).closest('form') as HTMLFormElement;
+                    const name = (form.querySelector('#name') as HTMLInputElement)?.value;
+                    const phone = (form.querySelector('#phone') as HTMLInputElement)?.value;
+                    const email = (form.querySelector('#email') as HTMLInputElement)?.value;
+                    
+                    if (!name || !phone || !email) {
+                      alert('Please fill in all required fields (Name, Phone, Email)');
+                      return;
+                    }
+                    
+                    alert(`Thank you ${name}! Your reservation request has been received. We'll contact you at ${phone} to confirm your table.`);
+                    form.reset();
+                  }}
+                >
                   Reserve Table
                 </Button>
               </form>

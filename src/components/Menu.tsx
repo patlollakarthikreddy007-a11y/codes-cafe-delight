@@ -124,7 +124,10 @@ const Menu = () => {
 
         {/* Full Menu Button */}
         <div className="text-center">
-          <Button className="btn-primary text-lg px-8 py-4">
+          <Button 
+            className="btn-primary text-lg px-8 py-4"
+            onClick={() => alert('Full menu PDF would open here! You can connect this to a PDF viewer or detailed menu page.')}
+          >
             View Full Menu
           </Button>
         </div>

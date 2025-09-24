@@ -24,10 +24,17 @@ const Hero = () => {
           Experience authentic Indian flavors crafted with love, paired with the finest artisanal coffee in a modern, welcoming atmosphere.
         </p>
         <div className="space-x-4 animate-fade-in [animation-delay:0.6s]">
-          <Button className="btn-hero text-lg px-8 py-4">
+          <Button 
+            className="btn-hero text-lg px-8 py-4"
+            onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+          >
             Reserve a Table
           </Button>
-          <Button variant="outline" className="text-white border-white hover:bg-white hover:text-coffee-brown text-lg px-8 py-4">
+          <Button 
+            variant="outline" 
+            className="text-white border-white hover:bg-white hover:text-coffee-brown text-lg px-8 py-4"
+            onClick={() => document.getElementById('menu')?.scrollIntoView({ behavior: 'smooth' })}
+          >
             View Menu
           </Button>
         </div>

@@ -10,11 +10,19 @@ const Index = () => {
   return (
     <main className="min-h-screen">
       <Hero />
-      <About />
-      <Menu />
-      <SpecialOffers />
+      <section id="about">
+        <About />
+      </section>
+      <section id="menu">
+        <Menu />
+      </section>
+      <section id="offers">
+        <SpecialOffers />
+      </section>
       <Testimonials />
-      <Contact />
+      <section id="contact">
+        <Contact />
+      </section>
       <Footer />
     </main>
   );
